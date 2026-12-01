@@ -22,6 +22,8 @@ const ROAST =
 // not only white space. Only a valid entry goes before the judge; an
 // invalid one is listed with 0 and no rate, and takes no prize. Refuse to
 // write anything that would fail the gate instead of shipping it.
+// A second guard: the roast is one line, so it must hold no newline — a
+// roast that wraps gives the target time to answer back.
 function validate(line: string): void {
   const chars = [...line].length;
   if (chars < 1 || chars > 160) {
@@ -29,6 +31,9 @@ function validate(line: string): void {
   }
   if (line.trim().length === 0) {
     throw new Error("Roast must not be only white space.");
+  }
+  if (/[\r\n]/.test(line)) {
+    throw new Error("Roast must be a single line with no newline.");
   }
 }
 
